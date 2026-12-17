@@ -1,4 +1,5 @@
 import Button from './UI/Button.jsx';
+import { formatPrice } from '../utils/formatting.js';
 
 export default function AccessoryItem({ accessory }) {
   return (
@@ -10,7 +11,7 @@ export default function AccessoryItem({ accessory }) {
         />
         <div className="accessory-item-content">
           <h3>{accessory.name}</h3>
-          <p className="accessory-item-price">€{accessory.price}</p>
+          <p className="accessory-item-price">{formatPrice(accessory.price)}</p>
           <p className="accessory-item-description">{accessory.description}</p>
         </div>
         <p className="accessory-item-actions">
