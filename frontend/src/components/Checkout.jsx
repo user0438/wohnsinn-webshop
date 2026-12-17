@@ -43,6 +43,9 @@ export default function Checkout() {
       }
 
       setData(responseData);
+      // Sofort leeren (nicht erst bei "Fertig"), damit der Warenkorb auch dann
+      // leer ist, wenn die Seite direkt nach der Bestellung neu geladen wird.
+      clearCart();
       return null;
     } catch (requestError) {
       setError(requestError.message || 'Unbekannter HTTP-Fehler.');
@@ -58,7 +61,6 @@ export default function Checkout() {
   );
 
   function handleFinish() {
-    clearCart();
     setData(null);
     closeDialog();
   }
