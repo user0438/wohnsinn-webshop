@@ -14,8 +14,8 @@ function Header() {
   return (
     <header id="main-header">
       <div id="title">
-        <img src={logoImg} alt="Gaming Accessoires" />
-        <h1>Gaming Accessoires</h1>
+        <img src={logoImg} alt="Wohnsinn" />
+        <h1>Möbelshop</h1>
       </div>
       <nav aria-label="Hauptnavigation">
         <Button type="button" textOnly onClick={showCart}>

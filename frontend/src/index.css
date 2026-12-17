@@ -1,4 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&family=Lato:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+/* Farben und Maße aus dem Moodboard der Designer:innen */
+:root {
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-gray: #d9d9d9;
+  --color-sand: #ecc49e;
+  --color-terracotta: #b85b35;
+  --radius: 10px;
+}
 
 * {
   box-sizing: border-box;
@@ -6,9 +16,9 @@
 
 body {
   margin: 0;
-  font-family: 'Lato', 'Segoe UI', Arial, sans-serif;
-  background: linear-gradient(#181c24, #23272f);
-  color: #e0e6ed;
+  font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+  background-color: var(--color-white);
+  color: var(--color-black);
   min-height: 100vh;
 }
 
@@ -16,57 +26,54 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 3rem 10%;
-  background: #23272f;
-  border-bottom: 2px solid #00ffae;
+  padding: 1.5rem 10%;
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-gray);
 }
 
 #main-header #title {
   display: flex;
-  gap: 1rem;
+  gap: 1.5rem;
   align-items: center;
 }
 
 #main-header #title img {
-  width: 4rem;
+  width: auto;
   height: 4rem;
-  object-fit: contain;
-  border-radius: 50%;
-  border: 2px solid #00ffae; /* changed from #ffc404 (orange) to #00ffae (green) */
 }
 
 #main-header button {
-  font-size: 1.5rem;
-  font-family: 'Lato', sans-serif;
+  min-width: 150px;
+  height: 35px;
+  border-width: 2px;
 }
 
 h1 {
-  font-family: 'Lato', sans-serif;
   font-weight: 700;
   font-size: 2rem;
   margin: 0;
-  color: #00ffae;
-  text-shadow: 0 0 8px #00ffae88;
-  letter-spacing: 0.2rem;
-  text-transform: uppercase;
+}
+
+h2 {
+  font-weight: 700;
+  font-size: 1.5rem;
 }
 
 #accessories {
   width: 90%;
-  max-width: 70rem;
+  max-width: 80rem;
   list-style: none;
   margin: 2rem auto;
   padding: 1rem;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.5rem;
 }
 
 .accessory-item {
-  background-color: #23272f;
-  border: 1px solid #00ffae44;
-  box-shadow: 0 2px 12px #00ffae22;
-  border-radius: 1rem;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray);
+  border-radius: var(--radius);
   overflow: hidden;
   text-align: center;
 }
@@ -75,46 +82,35 @@ h1 {
   height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
 }
 
 .accessory-item img {
   width: 100%;
-  height: 20rem;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
 }
 
 .accessory-item h3 {
-  font-size: 1.5rem;
-  font-weight: bold;
-  margin: 0.75rem 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 1rem 1rem 0;
 }
 
 .accessory-item-description {
+  flex-grow: 1;
   margin: 1rem;
+  line-height: 1.5;
 }
 
 .accessory-item-price {
-  display: inline-block;
-  /* background-color: #312c1d; */
-  color: #00ffae;
-  font-size: 0.9rem;
-  font-weight: bold;
-  padding: 0.5rem 2rem;
+  color: var(--color-terracotta);
+  font-size: 1.25rem;
+  font-weight: 700;
   margin: 0;
-  border-radius: 4px;
 }
 
 .accessory-item-actions {
-  margin-bottom: 1.5rem;
-}
-
-.cart {
-  background-color: #23272f;
-  border: 1px solid #00ffae44;
-  box-shadow: 0 2px 12px #00ffae22;
-  border-radius: 1rem;
-  padding: 1rem;
+  margin: 1rem 0 1.5rem;
 }
 
 .cart h2 {
@@ -128,14 +124,13 @@ h1 {
 }
 
 .modal {
-  background-color: #23272f;         /* Match main background */
-  border-radius: 6px;
-  border: 1px solid #00ffae44;       /* Subtle green border */
-  box-shadow: 0 2px 12px #00ffae22;  /* Greenish shadow */
-  padding: 1rem;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  border: 1px solid var(--color-gray);
+  border-radius: var(--radius);
+  padding: 1.5rem;
   width: 80%;
   max-width: 40rem;
-  color: #e0e6ed;                    /* Light text */
   animation: fade-slide-up 0.3s ease-out forwards;
 }
 
@@ -152,13 +147,15 @@ h1 {
   max-width: 25rem;
   margin: 2rem auto;
   padding: 1rem;
-  background-color: #f9b8b8;
-  color: #6d0b0b;
-  border-radius: 6px;
+  background-color: var(--color-sand);
+  color: var(--color-black);
+  border: 2px solid var(--color-terracotta);
+  border-radius: var(--radius);
 }
 
 .error h2 {
-  margin: 0;
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
 }
 
 .error p {
@@ -177,83 +174,28 @@ h1 {
   }
 }
 
-button:focus-visible,
-input:focus-visible {
-  outline: 3px solid #e0e6ed;
-  outline-offset: 2px;
-}
-
-@media (max-width: 38rem) {
-  #main-header {
-    flex-wrap: wrap;
-    gap: 1rem;
-    padding: 1.25rem 5%;
-  }
-
-  #main-header #title {
-    gap: 0.5rem;
-  }
-
-  #main-header #title img {
-    width: 3rem;
-    height: 3rem;
-  }
-
-  h1 {
-    font-size: 1.25rem;
-    letter-spacing: 0.1rem;
-  }
-
-  #accessories {
-    width: 100%;
-    grid-template-columns: minmax(0, 1fr);
-    padding: 0.75rem;
-  }
-
-  .accessory-item img {
-    height: 14rem;
-  }
-
-  .modal {
-    width: calc(100% - 1.5rem);
-    max-height: calc(100dvh - 1.5rem);
-    overflow-y: auto;
-  }
-
-  .control-row {
-    flex-wrap: wrap;
-  }
-}
-
 .modal-actions {
   display: flex;
   justify-content: flex-end;
   gap: 1rem;
-}
-
-.modal-actions .text-button {
-  color: #00ffae;
-}
-
-.modal-actions .text-button:hover,
-.modal-actions .text-button:active {
-  color: #03e39c;
+  margin-top: 1.5rem;
 }
 
 .cart-total {
   display: flex;
   justify-content: flex-end;
   margin: 2rem 0;
-  font-size: 1.15rem;
-  font-weight: bold;
-  color: #e0e6ed;
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
 .cart-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 0.5rem 0;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-gray);
 }
 
 .cart-item p {
@@ -267,33 +209,20 @@ input:focus-visible {
 }
 
 .cart-item-actions button {
-  cursor: pointer;
-  font-size: 1rem;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
-  border: none;
-  background-color: #312c1d;
-  color: #00ffae;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.cart-item-actions button:hover,
-.cart-item-actions button:active {
-  background-color: #1d1a16;
-  color: #00ffae;
+  min-width: 35px;
+  width: 35px;
+  height: 35px;
+  padding: 0;
 }
 
 .control {
-  margin: 0.5rem 0;
+  margin: 0.75rem 0;
   display: flex;
   flex-direction: column;
 }
 
 .control label {
-  font-weight: bold;
+  font-weight: 700;
   margin-bottom: 0.5rem;
 }
 
@@ -302,8 +231,8 @@ input:focus-visible {
   max-width: 20rem;
   font: inherit;
   padding: 0.5rem;
-  border-radius: 4px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--color-black);
+  border-radius: var(--radius);
 }
 
 .control-row {
@@ -312,82 +241,95 @@ input:focus-visible {
   gap: 1rem;
 }
 
+/* Gefüllter Button aus dem Moodboard */
 .button {
   font: inherit;
+  font-weight: 600;
   cursor: pointer;
-  background-color: #00ffae;
-  color: #181c24;
+  min-width: 200px;
+  height: 50px;
+  padding: 0 1rem;
+  background-color: var(--color-black);
+  color: var(--color-white);
   border: none;
-  box-shadow: 0 0 8px #00ffae88;
-  padding: 0.5rem 1.5rem;
-  border-radius: 4px;
+  border-radius: var(--radius);
 }
 
 .button:hover,
 .button:active {
-  background-color: #00b87a;
-  color: #fff;
+  background-color: var(--color-terracotta);
 }
 
+/* Button mit Rahmen aus dem Moodboard */
 .text-button {
   font: inherit;
+  font-weight: 600;
   cursor: pointer;
-  background-color: transparent;
-  border: none;
-  color: #00ffae;
+  min-width: 200px;
+  height: 50px;
+  padding: 0 1rem;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  border: 3px solid var(--color-terracotta);
+  border-radius: var(--radius);
 }
 
 .text-button:hover,
 .text-button:active {
-  color: #03e39c;
+  background-color: var(--color-sand);
 }
 
-.modal {
-  background-color: #23272f;         /* Match main background */
-  border-radius: 6px;
-  border: 1px solid #00ffae44;       /* Subtle green border */
-  box-shadow: 0 2px 12px #00ffae22;  /* Greenish shadow */
-  padding: 1rem;
-  width: 80%;
-  max-width: 40rem;
-  color: #e0e6ed;                    /* Light text */
-  animation: fade-slide-up 0.3s ease-out forwards;
+.button:disabled,
+.text-button:disabled {
+  background-color: var(--color-gray);
+  color: var(--color-black);
+  border-color: var(--color-gray);
+  cursor: not-allowed;
 }
 
-.modal::backdrop {
-  background-color: rgba(0, 0, 0, 0.55);
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--color-terracotta);
+  outline-offset: 2px;
 }
 
-.center {
-  text-align: center;
-}
-
-.error {
-  width: 90%;
-  max-width: 25rem;
-  margin: 2rem auto;
-  padding: 1rem;
-  background-color: #f9b8b8;
-  color: #6d0b0b;
-  border-radius: 6px;
-}
-
-.error h2 {
-  margin: 0;
-}
-
-.error p {
-  margin: 0;
-}
-
-@keyframes fade-slide-up {
-  from {
-    opacity: 0;
-    transform: translateY(4rem);
+@media (max-width: 38rem) {
+  #main-header {
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.25rem 5%;
   }
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  #main-header #title {
+    gap: 1rem;
+  }
+
+  #main-header #title img {
+    height: 3rem;
+  }
+
+  h1 {
+    font-size: 1.25rem;
+  }
+
+  #accessories {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.75rem;
+  }
+
+  .modal {
+    width: calc(100% - 1.5rem);
+    max-height: calc(100dvh - 1.5rem);
+    overflow-y: auto;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+  }
+
+  .control-row {
+    flex-direction: column;
+    gap: 0;
   }
 }
