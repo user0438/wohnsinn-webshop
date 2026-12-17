@@ -1,2 +1,2 @@
-GET /images/gaming-mouse.png HTTP/1.1
+GET /images/couch.jpg HTTP/1.1
 Host: localhost:3000

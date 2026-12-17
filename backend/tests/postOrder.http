@@ -13,12 +13,12 @@ Content-Type: application/json
         },
         "items": [
             {
-                "id":"g2",
-                "name":"Mechanical Keyboard",
-                "price":"89.99",
-                "description":"Mechanical keyboard with blue switches, RGB backlight, and detachable wrist rest.",
-                "image":"images/mechanical-keyboard.png",
-                "quantity":6
+                "id":"w4",
+                "name":"Esstisch",
+                "price":"699.00",
+                "description":"Esstisch mit Holzplatte und stabilem schwarzem Gestell in X-Form.",
+                "image":"images/esstisch.jpg",
+                "quantity":1
             }
         ]
     }
