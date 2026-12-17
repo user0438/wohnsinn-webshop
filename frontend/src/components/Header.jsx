@@ -1,7 +1,14 @@
-import Button from './UI/Button.jsx';
+import Button from './UI/Button';
 import logoImg from '../assets/logo.png';
+import { useCart } from './../store/CartContext';
 
-export default function Header() {
+function Header() {
+  const { items } = useCart();
+  const totalCartItems = items.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
+
   return (
     <header id="main-header">
       <div id="title">
@@ -10,9 +17,11 @@ export default function Header() {
       </div>
       <nav aria-label="Hauptnavigation">
         <Button type="button" textOnly disabled>
-          Warenkorb (0)
+          Warenkorb ({totalCartItems})
         </Button>
       </nav>
     </header>
   );
 }
+
+export default Header;

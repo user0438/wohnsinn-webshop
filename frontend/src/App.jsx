@@ -1,13 +1,20 @@
-import Header from './components/Header.jsx';
-import Accessories from './components/Accessories.jsx';
+import Accessories from './components/Accessories';
+import Header from './components/Header';
+import Cart from './components/Cart';
+import { CartContextProvider } from './store/CartContext';
 
-export default function App() {
+function App() {
   return (
     <>
-      <Header />
-      <main>
-        <Accessories />
-      </main>
+      <CartContextProvider>
+        <Header />
+        <main>
+          <Accessories />
+          <Cart />
+        </main>
+      </CartContextProvider>
     </>
   );
 }
+
+export default App;
